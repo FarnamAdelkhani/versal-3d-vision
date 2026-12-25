@@ -1,0 +1,11 @@
+build/
+node_modules/
+*.log
+*.jou
+.Xil/
+__pycache__/
+*.conf
+*.pdi
+*.xsa
+*.bin
+*.dat
