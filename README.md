@@ -35,17 +35,16 @@ $$\text{distance} = \frac{\text{focal length} \times \text{distance between the 
 ![Depth map in which red is near and blue is far](docs/images/depth-map.jpg)
 
 ```mermaid
-flowchart LR
-    Z[ZED camera] -- USB --> A0["Cortex-A72 #0<br>USB host"]
-    A0 --> D[(DDR4)]
-    D --> R
+flowchart TB
+    Z[ZED camera] -- USB --> A0["Cortex-A72 #0: USB host"]
+    A0 -- both views --> FPGA
     subgraph FPGA
-      R[Straighten<br>both views] --> C[Census<br>signatures] --> M[Compare 128 shifts<br>smooth along 4 paths] --> L[Check left<br>against right] --> F[Median<br>filter]
+      direction LR
+      R[Straighten<br>both views] --> C[Census<br>signatures] --> M[Compare<br>128 shifts] --> L[Check left<br>against right] --> F[Median<br>filter]
     end
-    F --> D2[(DDR4)]
-    D2 --> A1["Cortex-A72 #1<br>Ethernet"] --> B[Browser]
-    D2 --> R1["Cortex-R5F #1<br>nearest object"]
-    R0["Cortex-R5F #0<br>watchdog"] -.-> A0
+    FPGA -- depth --> A1["Cortex-A72 #1: Ethernet"] --> B[3D viewer in the browser]
+    FPGA -- depth --> R1["Cortex-R5F #1: nearest object"]
+    R0["Cortex-R5F #0: watchdog"] -. stops a stalled run .-> A0
 ```
 
 All FPGA stages run at the same time, like stations on an assembly line, and a new pixel enters every four clocks at 300 MHz.
