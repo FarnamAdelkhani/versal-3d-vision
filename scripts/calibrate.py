@@ -82,6 +82,7 @@ def main():
     say(state="solving", have=len(left), want=want, tip="Calculating.")
     cal, q = solve(left, right)
     if q["error"] > 1.0 or q["rows"] > 0.6: say(state="failed", have=len(left), want=want, tip=f"The result is not good enough (error {q['error']} px). Try again, holding still, with a flat screen.", **q); return
+    cal["quality"] = q
     open(out, "w").write(json.dumps(cal, indent=1)); say(state="done", have=len(left), want=want, tip="Done.", **q)
 
 

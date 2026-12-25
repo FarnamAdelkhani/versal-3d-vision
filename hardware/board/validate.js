@@ -1,5 +1,8 @@
 // Checks the depth engine on a real board. Usage: node hardware/board/validate.js     SPDX-License-Identifier: Apache-2.0
-// Needs build/s720 (python scripts/scene.py 1280 720 build/s720) and build/s720/expected<kernels>.bin from the C++ model.
+// First draw the test scene and run the C++ model on it, with any C++17 compiler and the headers that come with Vitis:
+//   python scripts/scene.py 1280 720 build/s720
+//   g++ -O3 -std=c++17 -I<Vitis>/include hardware/hls/depth.cpp hardware/testbench/tb_depth.cpp -o build/tb
+//   build/tb build/s720 1280 720 1 - 8 40 6      then rename build/s720/out.bin to expected1.bin (1 is the number of kernels)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Board } from '../../scripts/board.js';
 
